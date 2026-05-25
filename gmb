@@ -1,0 +1,173 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego Gestión de Muestras Biológicas</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #dff6f0, #ffffff);
+        text-align: center;
+        padding: 20px;
+    }
+
+    h1{
+        color: #0a6d62;
+    }
+
+    .game-box{
+        background: white;
+        max-width: 700px;
+        margin: auto;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+    }
+
+    .question{
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    button{
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+        padding: 15px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        background-color: #0a6d62;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover{
+        background-color: #0f8c7d;
+    }
+
+    #score{
+        margin-top: 20px;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    #result{
+        font-size: 24px;
+        margin-top: 20px;
+        color: #0a6d62;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🧪 Juego de Gestión de Muestras Biológicas 🧬</h1>
+
+<div class="game-box">
+
+    <div id="question" class="question"></div>
+
+    <div id="answers"></div>
+
+    <div id="score">Puntuación: 0</div>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+const questions = [
+{
+    question: "¿Qué aparato se usa para separar componentes de una muestra mediante velocidad?",
+    answers: ["Microscopio", "Centrífuga", "Pipeta", "Autoclave"],
+    correct: 1
+},
+{
+    question: "¿Qué muestra biológica se usa habitualmente para un hemograma?",
+    answers: ["Orina", "Saliva", "Sudor", "Sangre"],
+    correct: 3
+},
+{
+    question: "¿Qué instrumento se utiliza para observar microorganismos?",
+    answers: ["Balanza", "Microscopio", "Termómetro", "Embudo"],
+    correct: 1
+},
+{
+    question: "¿Qué proceso elimina microorganismos usando vapor a presión?",
+    answers: ["Filtración", "Evaporación", "Autoclave", "Decantación"],
+    correct: 2
+},
+{
+    question: "¿Qué color toman las bacterias Gram positivas?",
+    answers: ["Rojo", "Verde", "Morado", "Negro"],
+    correct: 2
+}
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion(){
+
+    const questionElement = document.getElementById("question");
+    const answersElement = document.getElementById("answers");
+
+    questionElement.innerHTML = questions[currentQuestion].question;
+
+    answersElement.innerHTML = "";
+
+    questions[currentQuestion].answers.forEach((answer, index) => {
+
+        const button = document.createElement("button");
+        button.innerText = answer;
+
+        button.onclick = () => checkAnswer(index);
+
+        answersElement.appendChild(button);
+    });
+}
+
+function checkAnswer(index){
+
+    if(index === questions[currentQuestion].correct){
+        score++;
+        alert("✅ ¡Correcto!");
+    } else {
+        alert("❌ Incorrecto");
+    }
+
+    document.getElementById("score").innerHTML =
+        "Puntuación: " + score;
+
+    currentQuestion++;
+
+    if(currentQuestion < questions.length){
+        loadQuestion();
+    } else {
+        endGame();
+    }
+}
+
+function endGame(){
+
+    document.getElementById("question").innerHTML = "";
+    document.getElementById("answers").innerHTML = "";
+
+    document.getElementById("result").innerHTML =
+        "🎉 Juego terminado. Tu puntuación final es: " +
+        score + " / " + questions.length;
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
+```
